@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" width="1440" height="1000">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 26px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #64748B; }
+      .col-title { font-size: 15.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.3px; }
+      .col-tag { font-size: 11.5px; font-weight: 500; fill: #E2E8F0; }
+      .phase-num { font-size: 20px; font-weight: 700; fill: #334155; }
+      .phase-label { font-size: 13px; font-weight: 600; fill: #475569; }
+      .node-title { font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .node-sub { font-size: 11px; font-weight: 400; fill: #64748B; }
+      .node-dark-title { font-size: 13.5px; font-weight: 600; fill: #FFFFFF; }
+      .badge-text { font-size: 11px; font-weight: 600; fill: #1D4ED8; }
+      .edge-label { font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .footer-text { font-size: 12.5px; font-weight: 500; fill: #334155; }
+      .footer-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #0F766E; }
+    </style>
+
+    <!-- Subtle drop shadow for cards -->
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="node-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Arrow markers -->
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="1000" fill="#F8FAFC" rx="12"/>
+
+  <!-- Header -->
+  <g class="font-sans" text-anchor="middle">
+    <text x="720" y="44" class="title">传统 RAG 与 LightRAG：索引、检索与召回路径对比</text>
+    <text x="720" y="68" class="subtitle">从“扁平分片多路召回”到“图谱 + 向量双层混合检索（mix 模式）”的工程链路拆解</text>
+  </g>
+
+  <!-- Column Headers -->
+  <g class="font-sans">
+    <!-- Left Column Header -->
+    <rect x="136" y="88" width="584" height="44" rx="10" fill="#1D4ED8"/>
+    <text x="428" y="115" text-anchor="middle" class="col-title">传统 RAG · 多路文本检索</text>
+
+    <!-- Right Column Header -->
+    <rect x="740" y="88" width="668" height="44" rx="10" fill="#0F766E"/>
+    <text x="1074" y="115" text-anchor="middle" class="col-title">LightRAG · mix 模式</text>
+  </g>
+
+  <!-- ==================== ROW 01: 离线索引 ==================== -->
+  <g class="font-sans">
+    <!-- Phase Label 01 -->
+    <rect x="28" y="146" width="92" height="218" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="246" text-anchor="middle" class="phase-num">01</text>
+    <text x="74" y="270" text-anchor="middle" class="phase-label">离线索引</text>
+
+    <!-- Left 01 Container -->
+    <rect x="136" y="146" width="584" height="218" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <!-- Right 01 Container -->
+    <rect x="740" y="146" width="668" height="218" rx="12" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Left 01 Nodes -->
+    <g filter="url(#node-shadow)">
+      <rect x="166" y="168" width="136" height="42" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="234" y="194" text-anchor="middle" class="node-title">原始文档</text>
+
+      <rect x="352" y="168" width="152" height="42" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="428" y="194" text-anchor="middle" class="node-title">预处理与切分</text>
+
+      <rect x="554" y="168" width="136" height="42" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+      <text x="622" y="194" text-anchor="middle" class="node-title">文本分片</text>
+
+      <!-- Three Index Stores -->
+      <rect x="162" y="268" width="166" height="68" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="245" y="297" text-anchor="middle" class="node-title">倒排 / 稀疏索引</text>
+      <text x="245" y="318" text-anchor="middle" class="node-sub">BM25 词项 / 神经稀疏权重</text>
+
+      <rect x="345" y="268" width="166" height="68" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="428" y="297" text-anchor="middle" class="node-title">分片稠密向量索引</text>
+      <text x="428" y="318" text-anchor="middle" class="node-sub">稠密语义嵌入 Embedding</text>
+
+      <rect x="528" y="268" width="166" height="68" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="611" y="297" text-anchor="middle" class="node-title">文档库</text>
+      <text x="611" y="318" text-anchor="middle" class="node-sub">原文、分片 ID 与元数据</text>
+    </g>
+
+    <!-- Left 01 Arrows -->
+    <g fill="none" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="302" y1="189" x2="349" y2="189" marker-end="url(#arrow-blue)"/>
+      <line x1="504" y1="189" x2="551" y2="189" marker-end="url(#arrow-blue)"/>
+      <path d="M 622 210 L 622 238 L 245 238 L 245 265" marker-end="url(#arrow-blue)"/>
+      <path d="M 428 238 L 428 265" marker-end="url(#arrow-blue)"/>
+      <path d="M 611 238 L 611 265" marker-end="url(#arrow-blue)"/>
+    </g>
+
+    <!-- Right 01 Nodes -->
+    <g filter="url(#node-shadow)">
+      <rect x="786" y="164" width="144" height="38" rx="8" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="858" y="188" text-anchor="middle" class="node-title">原始文档</text>
+
+      <rect x="980" y="164" width="160" height="38" rx="8" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="1060" y="188" text-anchor="middle" class="node-title">预处理与切分</text>
+
+      <rect x="1190" y="164" width="144" height="38" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="1262" y="188" text-anchor="middle" class="node-title">文本分片</text>
+
+      <!-- Mid row: Chunk Vector Index & LLM Extraction -->
+      <rect x="786" y="224" width="190" height="48" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="881" y="245" text-anchor="middle" class="node-title">分片向量索引</text>
+      <text x="881" y="262" text-anchor="middle" class="node-sub">保留原文与分片 ID</text>
+
+      <rect x="1056" y="224" width="286" height="44" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="1199" y="251" text-anchor="middle" class="node-title">LLM 抽取并归并实体与关系</text>
+
+      <!-- Bottom row: Knowledge Graph & Entity/Rel Vector Index -->
+      <rect x="786" y="294" width="244" height="54" rx="9" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+      <text x="908" y="317" text-anchor="middle" class="node-title">知识图谱 (KG)</text>
+      <text x="908" y="336" text-anchor="middle" class="node-sub">节点、边与来源分片 ID</text>
+
+      <rect x="1090" y="294" width="268" height="54" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+      <text x="1224" y="317" text-anchor="middle" class="node-title">实体与关系向量索引</text>
+      <text x="1224" y="336" text-anchor="middle" class="node-sub">实体向量库 · 关系向量库</text>
+    </g>
+
+    <!-- Right 01 Arrows -->
+    <g fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="930" y1="183" x2="977" y2="183" marker-end="url(#arrow-teal)"/>
+      <line x1="1140" y1="183" x2="1187" y2="183" marker-end="url(#arrow-teal)"/>
+      <!-- Text chunk splits to chunk vector index and LLM extraction -->
+      <path d="M 1262 202 L 1262 213 L 881 213 L 881 221" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+      <path d="M 1262 213 L 1262 221" marker-end="url(#arrow-teal)"/>
+      <!-- LLM extraction splits to KG and Entity/Rel VDB -->
+      <path d="M 1199 268 L 1199 280 L 908 280 L 908 291" marker-end="url(#arrow-teal)"/>
+      <path d="M 1199 280 L 1224 280 L 1224 291" marker-end="url(#arrow-teal)"/>
+    </g>
+  </g>
+
+  <!-- ==================== ROW 02: 在线检索 ==================== -->
+  <g class="font-sans">
+    <!-- Phase Label 02 -->
+    <rect x="28" y="378" width="92" height="314" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="528" text-anchor="middle" class="phase-num">02</text>
+    <text x="74" y="552" text-anchor="middle" class="phase-label">在线检索</text>
+
+    <!-- Left 02 Container -->
+    <rect x="136" y="378" width="584" height="314" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <!-- Right 02 Container -->
+    <rect x="740" y="378" width="668" height="314" rx="12" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Left 02 Nodes -->
+    <g filter="url(#node-shadow)">
+      <rect x="182" y="398" width="144" height="40" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+      <text x="254" y="423" text-anchor="middle" class="node-title">用户问题</text>
+
+      <rect x="374" y="398" width="286" height="40" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="517" y="423" text-anchor="middle" class="node-title">查询预处理 / 改写（可选）</text>
+
+      <!-- Two Core Retrieval Paths: Sparse (BM25 / Learned Sparse) & Dense -->
+      <rect x="174" y="468" width="236" height="42" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3"/>
+      <text x="292" y="486" text-anchor="middle" class="node-title">稀疏表示</text>
+      <text x="292" y="502" text-anchor="middle" class="node-sub">分词 (BM25) / 神经稀疏 (BGE-M3)</text>
+
+      <rect x="446" y="468" width="236" height="42" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3"/>
+      <text x="564" y="486" text-anchor="middle" class="node-title">稠密语义编码</text>
+      <text x="564" y="502" text-anchor="middle" class="node-sub">Dense Embedding 向量化</text>
+
+      <rect x="174" y="534" width="236" height="40" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="292" y="559" text-anchor="middle" class="node-title">查询倒排 / 稀疏向量索引</text>
+
+      <rect x="446" y="534" width="236" height="40" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="564" y="559" text-anchor="middle" class="node-title">查询稠密向量索引</text>
+
+      <!-- Pre-filter pill badge -->
+      <rect x="268" y="590" width="320" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="428" y="606" text-anchor="middle" class="badge-text">检索时前置执行：元数据 / 权限过滤 (Pre-filter)</text>
+
+      <!-- Candidate Chunks -->
+      <rect x="314" y="636" width="228" height="40" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="428" y="661" text-anchor="middle" class="node-title">各路候选分片</text>
+    </g>
+
+    <!-- Left 02 Arrows -->
+    <g fill="none" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="326" y1="418" x2="371" y2="418" marker-end="url(#arrow-blue)"/>
+      <path d="M 517 438 L 517 453 L 292 453 L 292 465" marker-end="url(#arrow-blue)"/>
+      <path d="M 517 453 L 564 453 L 564 465" marker-end="url(#arrow-blue)"/>
+      <line x1="292" y1="510" x2="292" y2="531" marker-end="url(#arrow-blue)"/>
+      <line x1="564" y1="510" x2="564" y2="531" marker-end="url(#arrow-blue)"/>
+      <path d="M 292 574 L 292 583 L 564 583 L 564 574"/>
+      <line x1="428" y1="583" x2="428" y2="590"/>
+      <line x1="428" y1="614" x2="428" y2="633" marker-end="url(#arrow-blue)"/>
+    </g>
+
+    <!-- Right 02 Nodes -->
+    <g filter="url(#node-shadow)">
+      <rect x="980" y="394" width="212" height="36" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="1086" y="417" text-anchor="middle" class="node-title">用户问题</text>
+
+      <!-- Left branch: LLM keyword extraction -->
+      <rect x="866" y="452" width="228" height="36" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="980" y="475" text-anchor="middle" class="node-title">LLM 提取关键词</text>
+
+      <rect x="802" y="506" width="166" height="34" rx="7" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.3"/>
+      <text x="885" y="528" text-anchor="middle" class="node-title">具体词 · local</text>
+
+      <rect x="984" y="506" width="166" height="34" rx="7" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.3"/>
+      <text x="1067" y="528" text-anchor="middle" class="node-title">主题词 · global</text>
+
+      <rect x="802" y="556" width="166" height="34" rx="7" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.4"/>
+      <text x="885" y="578" text-anchor="middle" class="node-title">搜索实体向量索引</text>
+
+      <rect x="984" y="556" width="166" height="34" rx="7" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.4"/>
+      <text x="1067" y="578" text-anchor="middle" class="node-title">搜索关系向量索引</text>
+
+      <!-- KG lookup -->
+      <rect x="802" y="610" width="348" height="46" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="976" y="630" text-anchor="middle" class="node-title">按命中 ID 读取知识图谱</text>
+      <text x="976" y="647" text-anchor="middle" class="node-sub">local: 节点及相连边 · global: 边及端点</text>
+
+      <!-- Right branch: Naive Vector Search -->
+      <rect x="1202" y="476" width="180" height="38" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="1292" y="500" text-anchor="middle" class="node-title">原问题向量化</text>
+
+      <rect x="1202" y="544" width="180" height="38" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="1292" y="568" text-anchor="middle" class="node-title">搜索分片向量索引</text>
+
+      <rect x="1202" y="614" width="180" height="40" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="1292" y="639" text-anchor="middle" class="node-title">向量命中分片</text>
+    </g>
+
+    <!-- Right 02 Arrows -->
+    <g fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- User query split -->
+      <path d="M 1086 430 L 1086 441 L 980 441 L 980 449" marker-end="url(#arrow-teal)"/>
+      <path d="M 1086 441 L 1292 441 L 1292 473" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+
+      <!-- Keyword split -->
+      <path d="M 980 488 L 980 497 L 885 497 L 885 503" marker-end="url(#arrow-teal)"/>
+      <path d="M 980 497 L 1067 497 L 1067 503" marker-end="url(#arrow-teal)"/>
+
+      <line x1="885" y1="540" x2="885" y2="553" marker-end="url(#arrow-teal)"/>
+      <line x1="1067" y1="540" x2="1067" y2="553" marker-end="url(#arrow-teal)"/>
+
+      <!-- To KG lookup -->
+      <path d="M 885 590 L 885 607" marker-end="url(#arrow-teal)"/>
+      <path d="M 1067 590 L 1067 607" marker-end="url(#arrow-teal)"/>
+
+      <!-- Naive vector branch -->
+      <line x1="1292" y1="514" x2="1292" y2="541" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+      <line x1="1292" y1="582" x2="1292" y2="611" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+    </g>
+
+    <!-- Dashed cross-row arrow from Knowledge Graph (01) to KG Lookup (02) -->
+    <g fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 786 321 L 764 321 L 764 633 L 799 633" marker-end="url(#arrow-teal)"/>
+    </g>
+    <rect x="748" y="468" width="32" height="22" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="764" y="483" text-anchor="middle" class="edge-label">读取</text>
+  </g>
+
+  <!-- ==================== ROW 03: 证据召回与生成 ==================== -->
+  <g class="font-sans">
+    <!-- Phase Label 03 -->
+    <rect x="28" y="706" width="92" height="236" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="816" text-anchor="middle" class="phase-num">03</text>
+    <text x="74" y="840" text-anchor="middle" class="phase-label">证据召回</text>
+
+    <!-- Left 03 Container -->
+    <rect x="136" y="706" width="584" height="236" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <!-- Right 03 Container -->
+    <rect x="740" y="706" width="668" height="236" rx="12" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Cross-row connectors 02 -> 03 -->
+    <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left: 各路候选分片 -> 融合去重 -->
+      <path d="M 428 676 L 428 698 L 249 698 L 249 721" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+      <!-- Right: KG lookup -> 相关实体与关系 -->
+      <line x1="976" y1="656" x2="976" y2="715" stroke="#0D9488" marker-end="url(#arrow-teal)"/>
+      <!-- Right: 向量命中分片 -> 分片合并去重 -->
+      <path d="M 1292 654 L 1292 781 L 1269 781" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+    </g>
+
+    <!-- Left 03 Nodes (Clean 2-row symmetrical pipeline) -->
+    <g filter="url(#node-shadow)">
+      <rect x="166" y="724" width="166" height="48" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="249" y="745" text-anchor="middle" class="node-title">融合去重</text>
+      <text x="249" y="762" text-anchor="middle" class="node-sub">RRF / 加权融合</text>
+
+      <rect x="366" y="724" width="166" height="48" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="449" y="745" text-anchor="middle" class="node-title">重排并取 Top-K</text>
+      <text x="449" y="762" text-anchor="middle" class="node-sub">Rerank 精排</text>
+
+      <rect x="566" y="724" width="130" height="48" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="631" y="745" text-anchor="middle" class="node-title">取回原文</text>
+      <text x="631" y="762" text-anchor="middle" class="node-sub">回查文档库</text>
+
+      <rect x="276" y="814" width="304" height="40" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="428" y="839" text-anchor="middle" class="node-title">上下文：纯文本证据分片</text>
+
+      <rect x="330" y="894" width="196" height="36" rx="9" fill="#0F172A"/>
+      <text x="428" y="917" text-anchor="middle" class="node-dark-title">LLM 生成答案</text>
+    </g>
+
+    <!-- Left 03 Arrows -->
+    <g fill="none" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="332" y1="748" x2="363" y2="748" marker-end="url(#arrow-blue)"/>
+      <line x1="532" y1="748" x2="563" y2="748" marker-end="url(#arrow-blue)"/>
+      <path d="M 631 772 L 631 794 L 428 794 L 428 811" marker-end="url(#arrow-blue)"/>
+      <line x1="428" y1="854" x2="428" y2="891" stroke="#475569" marker-end="url(#arrow-slate)"/>
+    </g>
+
+    <!-- Right 03 Nodes -->
+    <g filter="url(#node-shadow)">
+      <!-- Top: 相关实体与关系 -->
+      <rect x="852" y="718" width="248" height="30" rx="7" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="976" y="738" text-anchor="middle" class="node-title">相关实体与关系</text>
+
+      <!-- Left: 实体与关系记录 -->
+      <rect x="766" y="766" width="166" height="46" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.4"/>
+      <text x="849" y="786" text-anchor="middle" class="node-title">实体与关系记录</text>
+      <text x="849" y="803" text-anchor="middle" class="node-sub">按 Token 预算裁剪</text>
+
+      <!-- Mid-Right: 按来源 ID 取回原文 -->
+      <rect x="954" y="764" width="144" height="34" rx="8" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="1026" y="786" text-anchor="middle" class="node-title">按来源 ID 取回原文</text>
+
+      <!-- Merge: 分片合并去重 & 重排 -->
+      <rect x="1124" y="764" width="142" height="34" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+      <text x="1195" y="786" text-anchor="middle" class="node-title">分片合并去重</text>
+
+      <rect x="1032" y="810" width="234" height="30" rx="7" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3"/>
+      <text x="1149" y="830" text-anchor="middle" class="node-title">可选重排与长度控制</text>
+
+      <!-- Unified Context -->
+      <rect x="866" y="850" width="388" height="32" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+      <text x="1060" y="871" text-anchor="middle" class="node-title">上下文：实体 + 关系 + 原文分片</text>
+
+      <!-- LLM Answer -->
+      <rect x="962" y="894" width="196" height="36" rx="9" fill="#0F172A"/>
+      <text x="1060" y="917" text-anchor="middle" class="node-dark-title">LLM 生成答案</text>
+    </g>
+
+    <!-- Right 03 Arrows -->
+    <g fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 相关实体与关系 split -->
+      <path d="M 976 748 L 976 756 L 849 756 L 849 763" marker-end="url(#arrow-teal)"/>
+      <path d="M 976 756 L 1026 756 L 1026 761" marker-end="url(#arrow-teal)"/>
+      <!-- 按来源 ID -> 分片合并去重 -->
+      <line x1="1098" y1="781" x2="1121" y2="781" marker-end="url(#arrow-teal)"/>
+      <!-- 分片合并去重 -> 可选重排 -->
+      <path d="M 1195 798 L 1195 807" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+      <!-- 实体与关系记录 -> 上下文 -->
+      <path d="M 849 812 L 849 866 L 863 866" marker-end="url(#arrow-teal)"/>
+      <!-- 可选重排 -> 上下文 -->
+      <line x1="1149" y1="840" x2="1149" y2="847" stroke="#3B82F6" marker-end="url(#arrow-blue)"/>
+      <!-- 上下文 -> LLM 生成答案 -->
+      <line x1="1060" y1="882" x2="1060" y2="891" stroke="#475569" marker-end="url(#arrow-slate)"/>
+    </g>
+  </g>
+
+  <!-- Footer Legend -->
+  <g class="font-sans">
+    <rect x="390" y="956" width="660" height="32" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="720" y="977" text-anchor="middle" class="footer-text">
+      <tspan class="footer-code">hybrid</tspan> = <tspan class="footer-code">local</tspan> + <tspan class="footer-code">global</tspan>
+      <tspan dx="18" fill="#CBD5E1">|</tspan>
+      <tspan dx="18" class="footer-code">mix</tspan> = <tspan class="footer-code">hybrid</tspan> + 分片向量检索
+    </text>
+  </g>
+</svg>
