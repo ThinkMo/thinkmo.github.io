@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 26px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #64748B; }
+      .phase-num { font-size: 20px; font-weight: 700; fill: #334155; }
+      .phase-label { font-size: 13px; font-weight: 600; fill: #475569; }
+      .section-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .node-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .node-sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .node-muted { font-size: 11px; font-weight: 400; fill: #64748B; }
+      .edge-pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+      .pill-amber { font-size: 10.5px; font-weight: 600; fill: #B45309; }
+      .footer-text { font-size: 12px; font-weight: 500; fill: #334155; }
+      .footer-accent { font-size: 12px; font-weight: 700; fill: #0F766E; }
+    </style>
+
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="node-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1440" height="820" fill="#F8FAFC" rx="12"/>
+
+  <!-- Header -->
+  <g class="font-sans" text-anchor="middle">
+    <text x="720" y="42" class="title">小禾错题本 · 整体架构</text>
+    <text x="720" y="66" class="subtitle">微信小程序前端 + API Gateway / Agent Worker / Broker 三层职责拆分</text>
+  </g>
+
+  <!-- ==================== 01 用户端 · 微信小程序 ==================== -->
+  <g class="font-sans">
+    <rect x="28" y="90" width="92" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="143" text-anchor="middle" class="phase-num">01</text>
+    <text x="74" y="165" text-anchor="middle" class="phase-label">用户端</text>
+
+    <rect x="136" y="90" width="1276" height="118" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="158" y="114" class="section-title" fill="#1D4ED8">微信小程序端 — 面向家长的错题整理与复习入口</text>
+
+    <g filter="url(#node-shadow)">
+      <rect x="158" y="126" width="290" height="68" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="303" y="152" text-anchor="middle" class="node-title">多孩子档案与教材</text>
+      <text x="303" y="174" text-anchor="middle" class="node-sub">按孩子绑定小学语数英科四科目录</text>
+
+      <rect x="472" y="126" width="290" height="68" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="617" y="152" text-anchor="middle" class="node-title">拍照录题与校对</text>
+      <text x="617" y="174" text-anchor="middle" class="node-sub">整页自动拆题、框选微调与归类</text>
+
+      <rect x="786" y="126" width="290" height="68" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="931" y="152" text-anchor="middle" class="node-title">错题讲解与复习</text>
+      <text x="931" y="174" text-anchor="middle" class="node-sub">图文分步解析与 AI 动画视频播放</text>
+
+      <rect x="1100" y="126" width="290" height="68" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="1245" y="152" text-anchor="middle" class="node-title">组卷打印与批改</text>
+      <text x="1245" y="174" text-anchor="middle" class="node-sub">原题 / 同类题打印、拍照批改与追踪</text>
+    </g>
+  </g>
+
+  <!-- Connector 01 -> 02 -->
+  <g class="font-sans">
+    <line x1="650" y1="208" x2="650" y2="237" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <rect x="668" y="212" width="184" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="760" y="227" text-anchor="middle" class="edge-pill-text">HTTPS 请求与安全下载</text>
+  </g>
+
+  <!-- ==================== 02 在线接入层 · API Gateway ==================== -->
+  <g class="font-sans">
+    <rect x="28" y="240" width="92" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="293" text-anchor="middle" class="phase-num">02</text>
+    <text x="74" y="315" text-anchor="middle" class="phase-label">在线接入</text>
+
+    <rect x="136" y="240" width="1276" height="118" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="158" y="264" class="section-title" fill="#1D4ED8">API Gateway（在线接入层）— 承接轻量高频请求，不执行耗时 AI 与渲染</text>
+
+    <g filter="url(#node-shadow)">
+      <rect x="158" y="276" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="355" y="302" text-anchor="middle" class="node-title">微信登录与鉴权</text>
+      <text x="355" y="324" text-anchor="middle" class="node-sub">家长账号登录、会话校验与数据权限隔离</text>
+
+      <rect x="577" y="276" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="774" y="302" text-anchor="middle" class="node-title">日常资料与错题读写</text>
+      <text x="774" y="324" text-anchor="middle" class="node-sub">孩子档案、错题本、试卷列表与复习记录查询</text>
+
+      <rect x="996" y="276" width="394" height="68" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="1193" y="302" text-anchor="middle" class="node-title">准入控制与文件分发</text>
+      <text x="1193" y="324" text-anchor="middle" class="node-sub">额度校验、任务派发、私有题图/PDF/视频签名下载</text>
+    </g>
+  </g>
+
+  <!-- Connector 02 -> 03 (Gateway -> Agent Worker) -->
+  <g class="font-sans">
+    <line x1="496" y1="358" x2="496" y2="387" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+    <rect x="514" y="362" width="248" height="22" rx="11" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="638" y="377" text-anchor="middle" class="edge-pill-text">内部通信：派发异步任务与同步状态</text>
+  </g>
+
+  <!-- ==================== 03 后台编排与隔离渲染 · Agent Worker -> Broker ==================== -->
+  <g class="font-sans">
+    <rect x="28" y="390" width="92" height="222" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="494" text-anchor="middle" class="phase-num">03</text>
+    <text x="74" y="516" text-anchor="middle" class="phase-label">后台与渲染</text>
+
+    <!-- Left: Agent Worker -->
+    <rect x="136" y="390" width="720" height="222" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="158" y="414" class="section-title" fill="#0F766E">Agent Worker（后台调度与 AI 编排）— 异步重任务与流程控制</text>
+
+    <g filter="url(#node-shadow)">
+      <rect x="156" y="428" width="330" height="80" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="321" y="452" text-anchor="middle" class="node-title">分通道任务调度与重试</text>
+      <text x="321" y="473" text-anchor="middle" class="node-sub">识题、解题、视频、打印分通道排队限流</text>
+      <text x="321" y="492" text-anchor="middle" class="node-muted">异常中断恢复与任务状态重试</text>
+
+      <rect x="506" y="428" width="330" height="80" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+      <text x="671" y="452" text-anchor="middle" class="node-title">多模态识题、批改与组卷</text>
+      <text x="671" y="473" text-anchor="middle" class="node-sub">视觉与文本大模型按需路由，统一去重校验</text>
+      <text x="671" y="492" text-anchor="middle" class="node-muted">导出适合打印的 A4 学生卷与答案卷</text>
+
+      <rect x="156" y="520" width="680" height="76" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="496" y="544" text-anchor="middle" class="node-title">视频讲解编排、配音与资产清理</text>
+      <text x="496" y="565" text-anchor="middle" class="node-sub">按小学年级解法限制写讲稿与动画方案 · 逐句语音合成并测量真实时长</text>
+      <text x="496" y="584" text-anchor="middle" class="node-muted">定期清理已校对原图、已批改作答图与过期打印文件</text>
+    </g>
+
+    <!-- Connector: Agent Worker -> Broker -->
+    <line x1="856" y1="516" x2="941" y2="516" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <rect x="860" y="462" width="80" height="44" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+    <text x="900" y="480" text-anchor="middle" class="pill-amber">内部调用</text>
+    <text x="900" y="496" text-anchor="middle" class="pill-amber">无密钥透传</text>
+
+    <!-- Right: Broker -->
+    <rect x="944" y="390" width="468" height="222" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="966" y="414" class="section-title" fill="#B45309">Broker（隔离渲染服务）— 安全执行视频渲染</text>
+
+    <g filter="url(#node-shadow)">
+      <rect x="964" y="428" width="428" height="80" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+      <text x="1178" y="452" text-anchor="middle" class="node-title">无网络隔离沙箱</text>
+      <text x="1178" y="473" text-anchor="middle" class="node-sub">仅接受 Agent Worker 受控调用并校验权限</text>
+      <text x="1178" y="492" text-anchor="middle" class="node-muted">大模型与云端密钥全程不进入渲染环境</text>
+
+      <rect x="964" y="520" width="428" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="1178" y="544" text-anchor="middle" class="node-title">动画渲染与成片校验</text>
+      <text x="1178" y="565" text-anchor="middle" class="node-sub">工程预检、逐帧渲染与按实测时长注入字幕</text>
+      <text x="1178" y="584" text-anchor="middle" class="node-muted">音画合成封装及最终视听质量验收</text>
+    </g>
+  </g>
+
+  <!-- Connector 03 -> 04 -->
+  <g stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3" fill="none">
+    <line x1="355" y1="612" x2="355" y2="641" marker-end="url(#arrow-slate)"/>
+    <line x1="774" y1="612" x2="774" y2="641" marker-end="url(#arrow-slate)"/>
+    <line x1="1193" y1="612" x2="1193" y2="641" marker-end="url(#arrow-slate)"/>
+  </g>
+
+  <!-- ==================== 04 存储与外部服务 ==================== -->
+  <g class="font-sans">
+    <rect x="28" y="644" width="92" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <text x="74" y="695" text-anchor="middle" class="phase-num">04</text>
+    <text x="74" y="717" text-anchor="middle" class="phase-label">存储与外部</text>
+
+    <rect x="136" y="644" width="1276" height="114" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="158" y="668" class="section-title">数据存储与外部能力 — 持久化保存、自动清理与模型调用</text>
+
+    <g filter="url(#node-shadow)">
+      <rect x="158" y="680" width="394" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="355" y="705" text-anchor="middle" class="node-title">云数据库与私有存储</text>
+      <text x="355" y="726" text-anchor="middle" class="node-sub">保存账号、错题与复习记录，临时照片定期清理</text>
+
+      <rect x="577" y="680" width="394" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="774" y="705" text-anchor="middle" class="node-title">大模型与语音服务</text>
+      <text x="774" y="726" text-anchor="middle" class="node-sub">视觉与文本大模型按任务选用，接入云端语音合成</text>
+
+      <rect x="996" y="680" width="394" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="1193" y="705" text-anchor="middle" class="node-title">微信开放能力</text>
+      <text x="1193" y="726" text-anchor="middle" class="node-sub">提供微信登录鉴权与小程序运行环境</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g class="font-sans">
+    <rect x="210" y="774" width="1020" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="720" y="793" text-anchor="middle" class="footer-text">
+      <tspan class="footer-accent">职责拆分：</tspan>API Gateway 保日常流畅
+      <tspan dx="14" fill="#CBD5E1">|</tspan>
+      <tspan dx="14" class="footer-accent">Agent Worker</tspan> 管 AI 编排与调度
+      <tspan dx="14" fill="#CBD5E1">|</tspan>
+      <tspan dx="14" class="footer-accent">Broker</tspan> 管无网络隔离渲染
+    </text>
+  </g>
+</svg>
