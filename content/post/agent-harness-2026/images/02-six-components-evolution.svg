@@ -35,7 +35,7 @@
     <text x="68" y="244" class="font-sans item-desc">Claude Code 删减超 80% 提示词无损，</text>
     <text x="68" y="264" class="font-sans item-desc">工程重心从“规则约束”转向“接口与判断”。</text>
     <rect x="68" y="274" width="126" height="18" rx="4" fill="#FEF3C7"/>
-    <text x="76" y="287" class="font-sans tag" fill="#B45309">关联：第 1 / 2 层</text>
+    <text x="76" y="287" class="font-sans tag" fill="#B45309">关联：第 1 / 3 层</text>
   </g>
 
   <g filter="url(#card-shadow)">
@@ -55,7 +55,7 @@
     <text x="68" y="528" class="font-sans item-desc">又伤害跨模型迁移；繁琐的格式说教</text>
     <text x="68" y="548" class="font-sans item-desc">正被精简工具原语与后训练泛化取代。</text>
     <rect x="68" y="558" width="126" height="18" rx="4" fill="#FEF3C7"/>
-    <text x="76" y="571" class="font-sans tag" fill="#B45309">关联：第 2 / 4 层</text>
+    <text x="76" y="571" class="font-sans tag" fill="#B45309">关联：第 3 / 4 层</text>
   </g>
 
   <!-- Column 2: Evolving / Dynamic -->
@@ -82,7 +82,7 @@
     <text x="427" y="386" class="font-sans item-desc">演进为面向任务的 Just-in-Time</text>
     <text x="427" y="406" class="font-sans item-desc">动态工具组装、实时检索与权限可控 MCP。</text>
     <rect x="427" y="416" width="104" height="18" rx="4" fill="#DBEAFE"/>
-    <text x="435" y="429" class="font-sans tag" fill="#1D4ED8">关联：第 3 层</text>
+    <text x="435" y="429" class="font-sans tag" fill="#1D4ED8">关联：第 2 层</text>
   </g>
 
   <g filter="url(#card-shadow)">
@@ -92,7 +92,7 @@
     <text x="427" y="528" class="font-sans item-desc">仍在；硬性输出预算、精准压缩缓冲与</text>
     <text x="427" y="548" class="font-sans item-desc">Skills 渐进披露依然决定性价比上限。</text>
     <rect x="427" y="558" width="104" height="18" rx="4" fill="#DBEAFE"/>
-    <text x="435" y="571" class="font-sans tag" fill="#1D4ED8">关联：第 2 层</text>
+    <text x="435" y="571" class="font-sans tag" fill="#1D4ED8">关联：第 3 层</text>
   </g>
 
   <!-- Column 3: Long-term Moats -->
