@@ -67,10 +67,10 @@
 
   <g filter="url(#card-shadow)">
     <rect x="411" y="174" width="298" height="124" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="427" y="200" class="font-sans item-title">1. Bash + 代码执行底座化</text>
-    <text x="427" y="224" class="font-sans item-desc">代码执行仍是通用解题核心，</text>
-    <text x="427" y="244" class="font-sans item-desc">竞争焦点转向更低摩擦的文件编辑格式</text>
-    <text x="427" y="264" class="font-sans item-desc">（Edit Format）与标准化 API 协议兼容。</text>
+    <text x="427" y="200" class="font-sans item-title">1. 工具执行：原语收敛与引擎深化</text>
+    <text x="427" y="224" class="font-sans item-desc">收敛到 Bash / 代码 / 文件编辑核心原语，</text>
+    <text x="427" y="244" class="font-sans item-desc">焦点转向低失败率 Edit Format、并行调度、</text>
+    <text x="427" y="264" class="font-sans item-desc">超时重试、参数容错与结构化错误回传。</text>
     <rect x="427" y="274" width="104" height="18" rx="4" fill="#DBEAFE"/>
     <text x="435" y="287" class="font-sans tag" fill="#1D4ED8">关联：第 4 层</text>
   </g>
