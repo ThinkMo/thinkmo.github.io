@@ -35,8 +35,8 @@ showDate = true
 1. **编排控制层｜长周期自主执行：Ralph 循环 + 规划 + 自我验证（`Ralph Loops + Planning + Verification`）**：位于架构最顶层，负责把控任务推进节奏。针对模型在跨窗口长任务中容易过早停止、难以拆解复杂目标的问题，Harness 引入了计划文件提醒、测试验证 Hook，以及 **Ralph 循环**——通过钩子拦截模型的退出企图，在全新干净的上下文中重新注入原始目标并读取磁盘上的阶段状态，驱动 Agent 持续推进直至达标。
 2. **上下文治理层｜窗口内存管理：上下文压缩 + 工具输出卸载 + Skills（`Compaction + Tool Offloading + Skills`）**：紧贴模型上下文窗口的“内存管理器”。随着上下文不断填满，模型推理质量会显著下降（即 Context Rot）。Harness 通过三大手段守住性能：窗口快满时自动总结压缩（Compaction）、超长工具输出仅留头尾并将完整结果落盘（Tool Call Offloading）、以及通过 Skills 的渐进式披露（只先加载 front-matter 元数据）避免启动阶段就被海量领域指令与工具定义淹没。
 3. **知识供给层｜持续学习与实时信息：记忆文件 + Web 搜索 + MCP（`Memory Files + Web Search + MCPs`）**：负责给上下文注入增量知识。在无法修改模型权重的情况下，一方面通过 `AGENTS.md` / `CLAUDE.md` 等记忆文件将历史经验持久化并跨会话注入，实现持续学习；另一方面通过 Web 搜索与 MCP（如 Context7）跨越知识截断时间，获取最新文档、实时数据与外部系统上下文。
-4. **工具执行层｜通用执行能力：Bash + 代码执行（`Bash + Code Execution`）**：模型向外伸出的“手脚”。与其让人类预先为每一种操作都编写专属工具，不如直接给 Agent 配备 Bash 与代码执行能力。模型可以按需编写代码充当临时工具，这是“给模型一台电脑、让它自主解决其余问题”的关键一步。
-5. **运行底座层｜隔离环境与预置工具链：沙箱 + 预置工具链（`Sandboxed Environments + Tooling`）**：承载代码与工具执行的隔离环境。本地直接运行 Agent 生成的代码既不安全也无法横向扩展；沙箱提供了隔离、可按需扩缩的执行环境，配合命令白名单、网络隔离以及预装的运行时、Git/测试 CLI、浏览器、日志与截图工具，为上层的自我验证提供客观反馈信号。
+4. **工具执行层｜通用能力与调用调度：Bash + 代码执行（`Bash + Code Execution`）**：模型向外伸出的“手脚”与工具运行时。在能力接口上，与其为每种操作都编写专属工具，不如直接配备 Bash 与代码执行，让模型按需写代码充当临时工具（“给模型一台电脑”）；在工程实现上，这一层同时承担工具路由调度、读写并发控制、超时重试、错误捕获与结果回传。
+5. **安全沙箱层｜隔离边界与预装环境：沙箱 + 预置工具链（`Sandboxed Environments + Tooling`）**：承载代码与工具落地的物理隔离边界。本地直接运行 Agent 生成的代码既不安全也无法横向扩展；沙箱提供了隔离、可按需扩缩的运行环境，配合命令白名单、网络隔离以及预装的运行时、Git/测试 CLI、浏览器、日志与截图工具，为上层执行兜底并为自我验证提供客观反馈信号。
 6. **持久化存储层｜工作区与状态存储：文件系统 + Git（`Filesystem + Git`）**：位于架构最底层的状态基石。在本地与编程场景中，文件系统是最底层的 Harness 原语，叠加 Git 与进度文件即可实现突破上下文限制的增量读写、产物卸载、错误回滚与多 Agent 共享账本；而在云端或多租户生产系统中，这一层通常会进一步结合数据库（会话 Checkpoint 与任务状态）、对象存储（跨临时沙箱的产物与快照）以及向量/图数据库（大规模长期记忆）共同承载。
 
 | 架构层级（自顶向下） | 期望的 Agent 行为（Desired Agent Behavior） | Harness 补充的核心能力（What the Harness Adds） |
@@ -44,8 +44,8 @@ showDate = true
 | **1. 编排控制层** | 完成长周期自主工作（Complete long horizon work） | Ralph 循环 + 规划 + 自我验证（`Ralph Loops + Planning + Verification`） |
 | **2. 上下文治理层** | 在长上下文中维持性能（Maintain performance over long contexts） | 上下文压缩 + 工具输出卸载 + Skills（`Compaction + Tool Offloading + Skills`） |
 | **3. 知识供给层** | 记住历史并获取新知识（Remember and access new knowledge） | 记忆文件 + Web 搜索 + MCP（`Memory Files + Web Search + MCPs`） |
-| **4. 工具执行层** | 编写并执行代码（Write & Execute Code） | Bash + 代码执行（`Bash + Code Execution`） |
-| **5. 运行底座层** | 安全执行与默认工具链（Safe Execution + Default Tooling） | 沙箱环境 + 预置工具链（`Sandboxed Environments + Tooling`） |
+| **4. 工具执行层** | 编写并执行代码（Write & Execute Code） | Bash + 代码执行（`Bash + Code Execution`），及工具调度、并发与容错 |
+| **5. 安全沙箱层** | 安全执行与默认工具链（Safe Execution + Default Tooling） | 沙箱环境 + 预置工具链（`Sandboxed Environments + Tooling`） |
 | **6. 持久化存储层** | 持久化处理真实数据（Work with real data durably） | 文件系统 + Git（`Filesystem + Git`） |
 
 ## 二、未来演进：六大组件中，哪些会被弱化，哪些值得长期投入？
@@ -78,8 +78,8 @@ LangChain 在年初的文章末尾留下了一个颇具前瞻性的判断：**�
 | **1. 编排控制层（Ralph 循环 + 规划 + 验证）** | 显著分化（上层变薄） | 弱化保姆式规划与强制续跑；重投客观验证 Hook 与 Trace 自省修复 |
 | **2. 上下文治理层（压缩 + 输出卸载 + Skills）** | 局部弱化、内核深化 | 强化硬性工具输出预算、精准压缩缓冲与 Skills 渐进式披露 |
 | **3. 知识供给层（记忆文件 + 搜索 + MCP）** | 静态走向动态 | 减少静态大文件堆砌，投入即时（Just-in-Time）检索与动态组装 |
-| **4. 工具执行层（Bash + 代码执行）** | 形态趋稳（底座化） | 精简冗余包装工具，聚焦低摩擦 Edit Format 与协议兼容 |
-| **5. 运行底座层（沙箱 + 预置工具链）** | 长期重投（核心壁垒） | OS 级沙箱、分层权限门禁、运行时安全代理与自动化测试/LSP 闭环 |
+| **4. 工具执行层（Bash + 代码执行 / 调度容错）** | 形态趋稳（底座化） | 精简冗余包装工具，聚焦低摩擦 Edit Format、并发调度与协议兼容 |
+| **5. 安全沙箱层（沙箱 + 预置工具链）** | 长期重投（核心壁垒） | OS 级沙箱、分层权限门禁、运行时安全代理与自动化测试/LSP 闭环 |
 | **6. 持久化存储层（文件系统 + Git / 数据库 / 对象存储）** | 长期重投（底座变厚） | Checkpoint 回溯、读写并发锁、跨沙箱状态持久化与多 Agent 共享协作账本 |
 
 ## 三、年末总结：以 Hugging Face Harness Lens 为代表的工程化闭环
