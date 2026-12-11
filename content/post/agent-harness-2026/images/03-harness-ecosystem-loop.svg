@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #64748B; }
+      .step-num { font-size: 12px; font-weight: 800; letter-spacing: 0.8px; }
+      .card-title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 12.5px; font-weight: 600; }
+      .card-desc { font-size: 12px; fill: #475569; }
+      .metric { font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <filter id="s-shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="440" fill="#FFFFFF" rx="16"/>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" class="font-sans title">Hugging Face Harness Hub：从源码解剖到 RL 适配的工程闭环</text>
+  <text x="560" y="65" text-anchor="middle" class="font-sans subtitle">Harness 工程正从“经验主义手艺”迈向可解剖、可量化、可拦截、可定向训练的成熟学科</text>
+
+  <!-- Step 1: Harness Lens -->
+  <g filter="url(#s-shadow)">
+    <rect x="34" y="102" width="232" height="236" rx="14" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.8"/>
+    <rect x="52" y="120" width="96" height="22" rx="6" fill="#DBEAFE"/>
+    <text x="100" y="135" text-anchor="middle" class="font-sans step-num" fill="#1D4ED8">01 · 源码解剖</text>
+    <text x="52" y="168" class="font-sans card-title">Harness Lens</text>
+    <text x="52" y="190" class="font-sans card-sub" fill="#2563EB">透明化拆解底层机制</text>
+    <text x="52" y="218" class="font-sans card-desc">• 覆盖 42 个主流编程 Harness</text>
+    <text x="52" y="238" class="font-sans card-desc">• 4,548 条锁定提交源码引用</text>
+    <text x="52" y="258" class="font-sans card-desc">• 横向拆解 Prompt / Tools /</text>
+    <text x="62" y="276" class="font-sans card-desc">Compaction / Permissions</text>
+    <rect x="52" y="294" width="196" height="28" rx="6" fill="#EFF6FF"/>
+    <text x="150" y="313" text-anchor="middle" class="font-sans metric" fill="#1E40AF">看清 Claude Code vs Pi 权衡</text>
+  </g>
+
+  <line x1="266" y1="220" x2="300" y2="220" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Step 2: Harness Leaderboard -->
+  <g filter="url(#s-shadow)">
+    <rect x="308" y="102" width="232" height="236" rx="14" fill="#F8FAFC" stroke="#C4B5FD" stroke-width="1.8"/>
+    <rect x="326" y="120" width="96" height="22" rx="6" fill="#EDE9FE"/>
+    <text x="374" y="135" text-anchor="middle" class="font-sans step-num" fill="#6D28D9">02 · 量化评测</text>
+    <text x="326" y="168" class="font-sans card-title">Harness Leaderboard</text>
+    <text x="326" y="190" class="font-sans card-sub" fill="#7C3AED">控制变量实测效果</text>
+    <text x="326" y="218" class="font-sans card-desc">• 固定开源模型权重与推理强度</text>
+    <text x="326" y="238" class="font-sans card-desc">• 沙箱独立计费代理 + 公开轨迹</text>
+    <text x="326" y="258" class="font-sans card-desc">• Terminal-Bench 2.1 /</text>
+    <text x="336" y="276" class="font-sans card-desc">DeepSWE v1.1 双基准检验</text>
+    <rect x="326" y="294" width="196" height="28" rx="6" fill="#F5F3FF"/>
+    <text x="424" y="313" text-anchor="middle" class="font-sans metric" fill="#5B21B6">同模型差距高达 36 个百分点</text>
+  </g>
+
+  <line x1="540" y1="220" x2="574" y2="220" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Step 3: safeagents -->
+  <g filter="url(#s-shadow)">
+    <rect x="582" y="102" width="232" height="236" rx="14" fill="#F8FAFC" stroke="#FCD34D" stroke-width="1.8"/>
+    <rect x="600" y="120" width="96" height="22" rx="6" fill="#FEF3C7"/>
+    <text x="648" y="135" text-anchor="middle" class="font-sans step-num" fill="#B45309">03 · 安全护栏</text>
+    <text x="600" y="168" class="font-sans card-title">safeagents</text>
+    <text x="600" y="190" class="font-sans card-sub" fill="#D97706">确定性运行时拦截代理</text>
+    <text x="600" y="218" class="font-sans card-desc">• 串联于模型与任意 Harness 间</text>
+    <text x="600" y="238" class="font-sans card-desc">• 拦截高危命令与密钥外泄</text>
+    <text x="600" y="258" class="font-sans card-desc">• 在 RL 训练中实时封堵</text>
+    <text x="610" y="276" class="font-sans card-desc">Reward Hacking 捷径作弊</text>
+    <rect x="600" y="294" width="196" height="28" rx="6" fill="#FFFBEB"/>
+    <text x="698" y="313" text-anchor="middle" class="font-sans metric" fill="#92400E">兼容 Claude Code / Pi 等</text>
+  </g>
+
+  <line x1="814" y1="220" x2="848" y2="220" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Step 4: Harness Adapters -->
+  <g filter="url(#s-shadow)">
+    <rect x="856" y="102" width="230" height="236" rx="14" fill="#F8FAFC" stroke="#6EE7B7" stroke-width="1.8"/>
+    <rect x="874" y="120" width="96" height="22" rx="6" fill="#D1FAE5"/>
+    <text x="922" y="135" text-anchor="middle" class="font-sans step-num" fill="#047857">04 · 定向适配</text>
+    <text x="874" y="168" class="font-sans card-title">Harness Adapters</text>
+    <text x="874" y="190" class="font-sans card-sub" fill="#059669">轻量级 RL LoRA 适配</text>
+    <text x="874" y="218" class="font-sans card-desc">• 保持成熟 Harness 原封不动</text>
+    <text x="874" y="238" class="font-sans card-desc">• TRL AsyncGRPO + 沙箱训练</text>
+    <text x="874" y="258" class="font-sans card-desc">• 多适配器合并为通用</text>
+    <text x="884" y="276" class="font-sans card-desc">Super-Adapter 跨壳运行</text>
+    <rect x="874" y="294" width="194" height="28" rx="6" fill="#ECFDF5"/>
+    <text x="971" y="313" text-anchor="middle" class="font-sans metric" fill="#065F46">提分且输出 Token 降 35–42%</text>
+  </g>
+
+  <!-- Feedback Loop Bottom -->
+  <path d="M 971 338 L 971 388 Q 971 398 961 398 L 160 398 Q 150 398 150 388 L 150 346" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#arrow-slate)"/>
+  <rect x="370" y="382" width="380" height="30" rx="15" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="402" text-anchor="middle" class="font-sans" style="font-size:12.5px;font-weight:600;fill:#334155;">实证轨迹与评测数据持续反哺下一代 Harness 架构演进</text>
+</svg>
