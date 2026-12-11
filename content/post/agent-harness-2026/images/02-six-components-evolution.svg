@@ -67,32 +67,32 @@
 
   <g filter="url(#card-shadow)">
     <rect x="411" y="174" width="298" height="124" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="427" y="200" class="font-sans item-title">1. 工具执行：原语收敛与引擎深化</text>
-    <text x="427" y="224" class="font-sans item-desc">收敛到 Bash / 代码 / 文件编辑核心原语，</text>
-    <text x="427" y="244" class="font-sans item-desc">焦点转向低失败率 Edit Format、并行调度、</text>
-    <text x="427" y="264" class="font-sans item-desc">超时重试、参数容错与结构化错误回传。</text>
+    <text x="427" y="200" class="font-sans item-title">1. 即时动态知识供给（记忆 / RAG）</text>
+    <text x="427" y="224" class="font-sans item-desc">告别手工堆砌大体积静态记忆文件，</text>
+    <text x="427" y="244" class="font-sans item-desc">演进为面向任务的 Just-in-Time 检索，</text>
+    <text x="427" y="264" class="font-sans item-desc">融合 RAG、跨会话记忆与只读型 MCP。</text>
     <rect x="427" y="274" width="104" height="18" rx="4" fill="#DBEAFE"/>
-    <text x="435" y="287" class="font-sans tag" fill="#1D4ED8">关联：第 4 层</text>
+    <text x="435" y="287" class="font-sans tag" fill="#1D4ED8">关联：第 2 层</text>
   </g>
 
   <g filter="url(#card-shadow)">
     <rect x="411" y="316" width="298" height="124" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="427" y="342" class="font-sans item-title">2. 即时动态上下文与记忆</text>
-    <text x="427" y="366" class="font-sans item-desc">告别手工堆砌大体积静态记忆文件，</text>
-    <text x="427" y="386" class="font-sans item-desc">演进为面向任务的 Just-in-Time</text>
-    <text x="427" y="406" class="font-sans item-desc">动态工具组装、实时检索与权限可控 MCP。</text>
+    <text x="427" y="342" class="font-sans item-title">2. 精细化“上下文内存管理”</text>
+    <text x="427" y="366" class="font-sans item-desc">即便窗口扩至百万级，成本与注意力稀释</text>
+    <text x="427" y="386" class="font-sans item-desc">仍在；硬性输出预算、精准压缩缓冲与</text>
+    <text x="427" y="406" class="font-sans item-desc">Skills 渐进披露依然决定性价比上限。</text>
     <rect x="427" y="416" width="104" height="18" rx="4" fill="#DBEAFE"/>
-    <text x="435" y="429" class="font-sans tag" fill="#1D4ED8">关联：第 2 层</text>
+    <text x="435" y="429" class="font-sans tag" fill="#1D4ED8">关联：第 3 层</text>
   </g>
 
   <g filter="url(#card-shadow)">
     <rect x="411" y="458" width="298" height="124" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="427" y="484" class="font-sans item-title">3. 精细化“上下文内存管理”</text>
-    <text x="427" y="508" class="font-sans item-desc">即便窗口扩至百万级，成本与注意力稀释</text>
-    <text x="427" y="528" class="font-sans item-desc">仍在；硬性输出预算、精准压缩缓冲与</text>
-    <text x="427" y="548" class="font-sans item-desc">Skills 渐进披露依然决定性价比上限。</text>
+    <text x="427" y="484" class="font-sans item-title">3. 工具执行：原语收敛与引擎深化</text>
+    <text x="427" y="508" class="font-sans item-desc">收敛到 Bash / 代码 / 文件编辑核心原语，</text>
+    <text x="427" y="528" class="font-sans item-desc">焦点转向低失败率 Edit Format、并行调度、</text>
+    <text x="427" y="548" class="font-sans item-desc">超时重试、参数容错与结构化错误回传。</text>
     <rect x="427" y="558" width="104" height="18" rx="4" fill="#DBEAFE"/>
-    <text x="435" y="571" class="font-sans tag" fill="#1D4ED8">关联：第 3 层</text>
+    <text x="435" y="571" class="font-sans tag" fill="#1D4ED8">关联：第 4 层</text>
   </g>
 
   <!-- Column 3: Long-term Moats -->
@@ -115,9 +115,9 @@
   <g filter="url(#card-shadow)">
     <rect x="770" y="316" width="298" height="124" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
     <text x="786" y="342" class="font-sans item-title">2. 持久化状态与多 Agent 协作</text>
-    <text x="786" y="366" class="font-sans item-desc">文件系统 + Git 支撑 Checkpoint 回溯、</text>
-    <text x="786" y="386" class="font-sans item-desc">读写分离并发调度，以及编排数百个</text>
-    <text x="786" y="406" class="font-sans item-desc">Agent 在共享代码库协同的高吞吐底座。</text>
+    <text x="786" y="366" class="font-sans item-desc">文件系统 + Git / 数据库 / 对象存储支撑</text>
+    <text x="786" y="386" class="font-sans item-desc">Checkpoint 回溯、跨沙箱持久化，以及</text>
+    <text x="786" y="406" class="font-sans item-desc">数百 Agent 在共享账本协同的高吞吐底座。</text>
     <rect x="786" y="416" width="104" height="18" rx="4" fill="#D1FAE5"/>
     <text x="794" y="429" class="font-sans tag" fill="#047857">关联：第 6 层</text>
   </g>
