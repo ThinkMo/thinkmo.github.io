@@ -115,6 +115,8 @@ Projects/LLM/K8s 三个置顶话题之后），无需改任何模板。置顶顺
 - `layouts/_partials/disqus.html`：用 Giscus 替换 Disqus（参数需与
   `scripts/check_site.py` 校验项保持一致）
 - `layouts/_partials/meta-tags.html`：注入不蒜子统计脚本及首页搜索引擎验证标签
+- `layouts/home.rss.xml`：首页订阅源使用与首页相同的文章筛选条件，列出文章原文链接
+- `static/js/analytics.js`：博客和独立的 Sesame 工坊共用 Google 代码，仅在 `https://sunflw.com` 加载。容器 `GTM-WW6KPW97` 对应 GA4 数据流 `G-R4X2LSCB08`，已启用增强型衡量，无需另行发送页面浏览事件
 - `layouts/robots.txt`：开放抓取并声明站点地图地址
 - `assets/css/override.css`：首页内容区、评论区与页脚样式
 
@@ -135,7 +137,7 @@ hugo --gc --minify --panicOnWarning
 python scripts/check_site.py public
 ```
 
-检查脚本使用 Python 3 标准库，验证生成页面、站内链接、静态资源、canonical URL、站点地图入口、
+检查脚本使用 Python 3 标准库，验证生成页面、站内链接、静态资源、canonical URL、站点地图中的页面、RSS 文章链接、Google 统计脚本、
 Giscus 配置，`scripts/legacy-paths.txt` 中仍需保留的旧文章 URL 是否存在，
 以及 `scripts/retired-paths.txt` 中已下线的旧文章 URL 是否确实没有发布。
 

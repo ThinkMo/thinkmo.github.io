@@ -4,11 +4,11 @@ import { guideStep, materialChecklist } from './verification-view.js?v=20261112-
 
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const e = escapeHtml;
-export const href = (page, chapter) => `?page=${page}${chapter ? `&chapter=${chapter}` : ''}`;
+export const href = (page, chapter) => page === 'home' ? './' : `?page=${page}${chapter ? `&chapter=${chapter}` : ''}`;
 const link = (page, label, className = 'text-link', chapter) => `<a class="${className}" data-route href="${href(page,chapter)}">${label}</a>`;
 export function navigation(route) {
   return `<header class="site-nav">
-    <a class="brand" data-route href="?page=home"><i class="brand-mark">${icon('robot')}</i>sesame<span>制作工坊</span></a>
+    <a class="brand" data-route href="${href('home')}"><i class="brand-mark">${icon('robot')}</i>sesame<span>制作工坊</span></a>
     <nav class="nav-links" aria-label="主导航">
       ${[['home','学习总览'],['course','制作课程'],['videos','实拍视频'],['tools','烧录与调试']].map(([page,label]) => link(page,label,`nav-item ${route.page === page ? 'active' : ''}`,page === 'course' ? route.chapter || '01' : null)).join('')}
     </nav>

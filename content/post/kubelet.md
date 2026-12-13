@@ -980,6 +980,8 @@ func (kl *Kubelet) syncPod(o syncPodOptions) error {
 ```
 
 
+下篇：[kubelet 源码解析：创建与删除 Pod]({{< relref "kubelet_pod_create.md" >}})
+
 ### 参考文档
 
 [微软资深工程师详解 K8S 容器运行时](https://juejin.cn/post/6844903694618607623)

@@ -1,5 +1,5 @@
 import { chapters } from './course-data.js?v=20261112-19';
-import { navigation, sidebar, home, course, videos, materials, printing, troubleshooting, search, downloads, escapeHtml as e } from './views.js?v=20261112-19';
+import { navigation, sidebar, home, course, videos, materials, printing, troubleshooting, search, downloads, escapeHtml as e } from './views.js?v=20261213-1';
 import { tools, servoWorkbench, firmwareWorkbench } from './tool-view.js?v=20261112-19';
 import { mountServo3D, stopServo3D } from './servo3d.js';
 import { icon } from './icons.js';
