@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #64748B; }
+      .stage-num { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+      .card-title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .card-en { font-size: 12px; font-weight: 600; fill: #64748B; }
+      .card-desc { font-size: 12.5px; fill: #334155; }
+      .pill-text { font-size: 11.5px; font-weight: 600; }
+      .side-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .side-desc { font-size: 12px; fill: #475569; }
+      .edge-label { font-size: 11.5px; font-weight: 600; fill: #475569; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="620" rx="16" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="44" y="48" class="font-sans title">三阶上下文压缩漏斗：先无损卸载，再有损摘要</text>
+  <text x="44" y="72" class="font-sans subtitle">按信息保真度从高到低、计算成本从零到有逐级触发，所有被驱逐数据均落盘可按需回查</text>
+
+  <!-- Left Gradient Indicator Bar -->
+  <rect x="44" y="102" width="8" height="468" rx="4" fill="#E2E8F0"/>
+  <rect x="44" y="102" width="8" height="145" rx="4" fill="#10B981"/>
+  <rect x="44" y="264" width="8" height="145" rx="4" fill="#3B82F6"/>
+  <rect x="44" y="426" width="8" height="144" rx="4" fill="#F59E0B"/>
+
+  <!-- Tier 1 Card -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="102" width="660" height="142" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  </g>
+  <rect x="88" y="118" width="94" height="24" rx="12" fill="#ECFDF5"/>
+  <text x="135" y="134" text-anchor="middle" class="font-sans stage-num" fill="#059669">STAGE 1 · 即时</text>
+  <text x="194" y="136" class="font-sans card-title">大工具返回即时卸载（Offloading Large Tool Results）</text>
+  <text x="88" y="164" class="font-sans card-desc">触发条件：单次工具返回超过阈值（默认 &gt; 20,000 tokens，如日志、大文件读取、长搜索结果）</text>
+  <text x="88" y="186" class="font-sans card-desc">执行动作：原始载荷立刻写入虚拟文件系统，主上下文仅保留文件路径 + 前 10 行预览摘要</text>
+  <!-- Pills -->
+  <rect x="88" y="202" width="112" height="24" rx="6" fill="#ECFDF5"/>
+  <text x="144" y="218" text-anchor="middle" class="font-sans pill-text" fill="#047857">信息保真：100% 无损</text>
+  <rect x="210" y="202" width="128" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="274" y="218" text-anchor="middle" class="font-sans pill-text" fill="#334155">额外 LLM 成本：0</text>
+  <rect x="348" y="202" width="176" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="436" y="218" text-anchor="middle" class="font-sans pill-text" fill="#334155">不改写历史 · 零缓存击穿</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="400" y1="244" x2="400" y2="264" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Tier 2 Card -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="266" width="660" height="142" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  </g>
+  <rect x="88" y="282" width="94" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="135" y="298" text-anchor="middle" class="font-sans stage-num" fill="#2563EB">STAGE 2 · 渐进</text>
+  <text x="194" y="300" class="font-sans card-title">历史工具入参卸载（Offloading Large Tool Inputs）</text>
+  <text x="88" y="328" class="font-sans card-desc">触发条件：会话总 Token 逼近容量警戒线，存在早期大体积写/改工具调用参数</text>
+  <text x="88" y="350" class="font-sans card-desc">执行动作：截断旧的 write_file / edit_file 参数内容，替换为磁盘路径指针（避免与磁盘重复存储）</text>
+  <!-- Pills -->
+  <rect x="88" y="366" width="132" height="24" rx="6" fill="#EFF6FF"/>
+  <text x="154" y="382" text-anchor="middle" class="font-sans pill-text" fill="#1D4ED8">信息保真：指针可回溯</text>
+  <rect x="230" y="366" width="128" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="294" y="382" text-anchor="middle" class="font-sans pill-text" fill="#334155">额外 LLM 成本：0</text>
+  <rect x="368" y="366" width="194" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="465" y="382" text-anchor="middle" class="font-sans pill-text" fill="#334155">确定性裁剪 · 延迟进入摘要</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="400" y1="408" x2="400" y2="428" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Tier 3 Card -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="430" width="660" height="142" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  </g>
+  <rect x="88" y="446" width="94" height="24" rx="12" fill="#FFFBEB"/>
+  <text x="135" y="462" text-anchor="middle" class="font-sans stage-num" fill="#B45309">STAGE 3 · 兜底</text>
+  <text x="194" y="464" class="font-sans card-title">结构化摘要压缩（Summarization / Autonomous Compact）</text>
+  <text x="88" y="492" class="font-sans card-desc">触发条件：无更多可卸载项且达 85% 硬阈值，或模型在自然边界主动调用 compact_conversation</text>
+  <text x="88" y="514" class="font-sans card-desc">执行动作：将早期消息折叠为结构化摘要（意图/决策/进度/路径），同时保留近期原始轮次与原文归档</text>
+  <!-- Pills -->
+  <rect x="88" y="530" width="142" height="24" rx="6" fill="#FFFBEB"/>
+  <text x="159" y="546" text-anchor="middle" class="font-sans pill-text" fill="#B45309">信息保真：有损 + 原文归档</text>
+  <rect x="240" y="530" width="146" height="24" rx="6" fill="#FEF2F2"/>
+  <text x="313" y="546" text-anchor="middle" class="font-sans pill-text" fill="#B91C1C">额外 LLM 成本：1 次调用</text>
+  <rect x="396" y="530" width="166" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="479" y="546" text-anchor="middle" class="font-sans pill-text" fill="#334155">重建前缀 · 释放大块窗口</text>
+
+  <!-- Right Side: Virtual Filesystem / External Memory -->
+  <g filter="url(#shadow)">
+    <rect x="794" y="102" width="262" height="470" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <rect x="794" y="102" width="262" height="52" rx="14" fill="#0F172A"/>
+  <rect x="794" y="140" width="262" height="14" fill="#0F172A"/>
+  <text x="925" y="133" text-anchor="middle" class="font-sans" font-size="15" font-weight="700" fill="#FFFFFF">外置文件系统 / 持久存储</text>
+
+  <text x="814" y="182" class="font-sans side-title">1. 工具原始输出归档</text>
+  <rect x="814" y="192" width="222" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="824" y="210" class="font-sans" font-size="11.5" font-family="monospace" fill="#059669">/offloaded/tool_042.txt</text>
+  <text x="824" y="226" class="font-sans" font-size="11" fill="#64748B">完整日志、接口 JSON、长文件</text>
+
+  <text x="814" y="264" class="font-sans side-title">2. 工作区真实代码文件</text>
+  <rect x="814" y="274" width="222" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="824" y="292" class="font-sans" font-size="11.5" font-family="monospace" fill="#2563EB">/workspace/src/engine.py</text>
+  <text x="824" y="308" class="font-sans" font-size="11" fill="#64748B">磁盘即真相，无需在历史里复存</text>
+
+  <text x="814" y="346" class="font-sans side-title">3. 完整对话历史归档</text>
+  <rect x="814" y="356" width="222" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="824" y="374" class="font-sans" font-size="11" font-family="monospace" fill="#B45309">/conversation_history/</text>
+  <text x="824" y="390" class="font-sans" font-size="11" font-family="monospace" fill="#B45309">  {session_id}.md</text>
+
+  <rect x="814" y="430" width="222" height="118" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="826" y="454" class="font-sans side-title" fill="#1E40AF">按需切片回查机制</text>
+  <text x="826" y="476" class="font-sans side-desc">摘要与预览只充当“目录索引”。</text>
+  <text x="826" y="496" class="font-sans side-desc">当 Agent 发现遗漏细节时，</text>
+  <text x="826" y="516" class="font-sans side-desc">可调用 read_file / grep</text>
+  <text x="826" y="536" class="font-sans side-desc">精准召回原始片段，永不彻底失忆。</text>
+
+  <!-- Horizontal Connectors -->
+  <path d="M 730 165 L 790 165" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="760" y="157" text-anchor="middle" class="font-sans edge-label" fill="#059669">落盘</text>
+
+  <path d="M 730 330 L 790 330" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="760" y="322" text-anchor="middle" class="font-sans edge-label" fill="#2563EB">指向</text>
+
+  <path d="M 730 485 L 790 485" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-slate)"/>
+  <text x="760" y="477" text-anchor="middle" class="font-sans edge-label" fill="#B45309">归档</text>
+
+  <path d="M 794 525 L 734 525" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="764" y="544" text-anchor="middle" class="font-sans edge-label" fill="#2563EB">按需回读</text>
+</svg>

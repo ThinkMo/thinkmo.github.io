@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #64748B; }
+      .layer-id { font-size: 13px; font-weight: 800; }
+      .layer-name { font-size: 15.5px; font-weight: 700; fill: #0F172A; }
+      .layer-desc { font-size: 12.5px; fill: #334155; }
+      .tag { font-size: 11px; font-weight: 600; }
+      .col-head { font-size: 12px; font-weight: 700; fill: #64748B; letter-spacing: 0.5px; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="640" rx="16" fill="#F8FAFC"/>
+  <text x="44" y="48" class="font-sans title">生产级 Agent 上下文管理五层防御体系</text>
+  <text x="44" y="72" class="font-sans subtitle">最好的压缩是从源头不让噪音进入主窗口；把上下文窗口当 L1 缓存，把文件系统与数据库当内存和硬盘</text>
+
+  <!-- Column Headers -->
+  <text x="64" y="106" class="font-sans col-head">防御层级</text>
+  <text x="210" y="106" class="font-sans col-head">核心机制与工程实践</text>
+  <text x="820" y="106" class="font-sans col-head">成本 / 缓存特征</text>
+
+  <!-- L0 -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="118" width="1012" height="88" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <rect x="58" y="134" width="128" height="56" rx="8" fill="#F1F5F9"/>
+  <text x="122" y="158" text-anchor="middle" class="font-sans layer-id" fill="#334155">L0 入口节流</text>
+  <text x="122" y="177" text-anchor="middle" class="font-sans tag" fill="#64748B">Input Hygiene</text>
+  <text x="210" y="152" class="font-sans layer-name">分层记忆 + Skills 渐进式披露 + 极简工具原语</text>
+  <text x="210" y="176" class="font-sans layer-desc">AGENTS.md / CLAUDE.md 只留精简指针；Skills 启动仅载入元数据，按需读正文；避免开局塞入数十个冗余工具 Schema。</text>
+  <rect x="820" y="138" width="214" height="22" rx="6" fill="#ECFDF5"/>
+  <text x="927" y="153" text-anchor="middle" class="font-sans tag" fill="#047857">零额外 LLM · 极度利好前缀缓存</text>
+  <rect x="820" y="166" width="214" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="927" y="181" text-anchor="middle" class="font-sans tag" fill="#475569">时机：会话启动 / 静态组装</text>
+
+  <!-- L1 -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="218" width="1012" height="88" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+  </g>
+  <rect x="58" y="234" width="128" height="56" rx="8" fill="#EEF2FF"/>
+  <text x="122" y="258" text-anchor="middle" class="font-sans layer-id" fill="#4338CA">L1 空间隔离</text>
+  <text x="122" y="277" text-anchor="middle" class="font-sans tag" fill="#6366F1">Sub-Agent Fork</text>
+  <text x="210" y="252" class="font-sans layer-name">子代理上下文隔离（Isolated / Forked Sub-Agents）</text>
+  <text x="210" y="276" class="font-sans layer-desc">广域代码搜索、竞品调研、长日志排查全部分流至独立子上下文执行，主 Agent 只接收提炼后的最终结论回执。</text>
+  <rect x="820" y="238" width="214" height="22" rx="6" fill="#EEF2FF"/>
+  <text x="927" y="253" text-anchor="middle" class="font-sans tag" fill="#3730A3">隔离噪音 · 保护主会话缓存</text>
+  <rect x="820" y="266" width="214" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="927" y="281" text-anchor="middle" class="font-sans tag" fill="#475569">时机：高噪音探索/并行子任务</text>
+
+  <!-- L2 -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="318" width="1012" height="88" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  </g>
+  <rect x="58" y="334" width="128" height="56" rx="8" fill="#ECFDF5"/>
+  <text x="122" y="358" text-anchor="middle" class="font-sans layer-id" fill="#047857">L2 无损卸载</text>
+  <text x="122" y="377" text-anchor="middle" class="font-sans tag" fill="#059669">Offload &amp; Mask</text>
+  <text x="210" y="352" class="font-sans layer-name">大工具结果落盘 + 历史入参/观察确定性掩码（Observation Masking）</text>
+  <text x="210" y="376" class="font-sans layer-desc">超长工具输出（&gt;20K）入窗前直接落盘留路径与头尾预览；旧轮次大工具入参/输出做确定性替换，避免复杂度陷阱。</text>
+  <rect x="820" y="338" width="214" height="22" rx="6" fill="#ECFDF5"/>
+  <text x="927" y="353" text-anchor="middle" class="font-sans tag" fill="#047857">零 LLM 费用 · 100% 磁盘可回溯</text>
+  <rect x="820" y="366" width="214" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="927" y="381" text-anchor="middle" class="font-sans tag" fill="#475569">时机：工具返回 / 窗口增长期</text>
+
+  <!-- L3 -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="418" width="1012" height="88" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  </g>
+  <rect x="58" y="434" width="128" height="56" rx="8" fill="#FFFBEB"/>
+  <text x="122" y="458" text-anchor="middle" class="font-sans layer-id" fill="#B45309">L3 语义压缩</text>
+  <text x="122" y="477" text-anchor="middle" class="font-sans tag" fill="#D97706">Smart Compact</text>
+  <text x="210" y="452" class="font-sans layer-name">模型自主压缩（&gt;50% 资格）+ 85% 硬阈值兜底 / 原生 Compaction API</text>
+  <text x="210" y="476" class="font-sans layer-desc">允许模型在阶段边界调用 compact_conversation；极端情况由自动摘要或 Anthropic/OpenAI 原生 Compaction 兜底，原文归档。</text>
+  <rect x="820" y="438" width="214" height="22" rx="6" fill="#FFFBEB"/>
+  <text x="927" y="453" text-anchor="middle" class="font-sans tag" fill="#B45309">低频换代 · 换取后续数十轮高命中</text>
+  <rect x="820" y="466" width="214" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="927" y="481" text-anchor="middle" class="font-sans tag" fill="#475569">时机：任务边界 / 逼近 85% 红线</text>
+
+  <!-- L4 -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="518" width="1012" height="88" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  </g>
+  <rect x="58" y="534" width="128" height="56" rx="8" fill="#EFF6FF"/>
+  <text x="122" y="558" text-anchor="middle" class="font-sans layer-id" fill="#1D4ED8">L4 硬核外置</text>
+  <text x="122" y="577" text-anchor="middle" class="font-sans tag" fill="#2563EB">Guard &amp; Reset</text>
+  <text x="210" y="552" class="font-sans layer-name">压缩免疫护栏（Hooks）+ 结构化外置状态 + 里程碑干净重置</text>
+  <text x="210" y="576" class="font-sans layer-desc">安全规则不靠摘要记，靠 PreCompact/运行时 Hook 强保底；长任务状态写进进度文件/Checkpoint，里程碑后直接开新窗口。</text>
+  <rect x="820" y="538" width="214" height="22" rx="6" fill="#EFF6FF"/>
+  <text x="927" y="553" text-anchor="middle" class="font-sans tag" fill="#1D4ED8">彻底杜绝“失忆违规”与递归退化</text>
+  <rect x="820" y="566" width="214" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="927" y="581" text-anchor="middle" class="font-sans tag" fill="#475569">时机：全生命周期 / 里程碑切分</text>
+</svg>
