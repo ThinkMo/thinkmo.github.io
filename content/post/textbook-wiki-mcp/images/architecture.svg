@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 680" width="1320" height="680">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 24px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #64748B; }
+      .col-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 12px; font-weight: 400; fill: #475569; }
+      .code-pill { font-size: 11.5px; font-weight: 600; fill: #0F766E; }
+      .badge-blue { font-size: 11px; font-weight: 600; fill: #1D4ED8; }
+      .badge-amber { font-size: 11px; font-weight: 600; fill: #B45309; }
+      .footer-text { font-size: 12.5px; font-weight: 500; fill: #334155; }
+    </style>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="680" rx="12" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <g class="font-sans" text-anchor="middle">
+    <text x="660" y="42" class="title">textbook-wiki-mcp 整体架构：离线静态编译 + 强坐标过滤 MCP 底座</text>
+    <text x="660" y="66" class="subtitle">将 198 册 K-12 教材提前编译为 59 MB 结构化 LLM Wiki，运行时零向量库、零二次大模型调用、常驻内存 &lt; 100 MB</text>
+  </g>
+
+  <!-- Column 1: Offline Pipeline -->
+  <g class="font-sans">
+    <rect x="36" y="92" width="368" height="40" rx="10" fill="#475569"/>
+    <text x="220" y="117" text-anchor="middle" class="col-title">① 离线编译流水线（Python，已预编译内置）</text>
+
+    <rect x="36" y="144" width="368" height="456" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+
+    <!-- Step 1 -->
+    <rect x="58" y="166" width="324" height="72" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="74" y="191" class="card-title">MinerU 4.x 本地解析（可选自建）</text>
+    <text x="74" y="212" class="card-sub">10 页分段解析 · 方正数学斜体 CMap 修复</text>
+    <text x="74" y="229" class="card-sub">200 DPI 配图裁剪 · 质量门禁与断点续跑</text>
+
+    <line x1="220" y1="238" x2="220" y2="262" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+    <!-- Step 2 -->
+    <rect x="58" y="266" width="324" height="84" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <text x="74" y="291" class="card-title">Pass 1：单单元知识编译（1,394 篇）</text>
+    <text x="74" y="312" class="card-sub">提取核心概念公式、典型例题、常见易错点</text>
+    <text x="74" y="331" class="card-sub">强制生成「进度边界与防超纲说明」与原书页码</text>
+
+    <line x1="220" y1="350" x2="220" y2="374" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+    <!-- Step 3 -->
+    <rect x="58" y="378" width="324" height="88" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <text x="74" y="403" class="card-title">Pass 2：版本内 Wiki 归一化（11,194 篇）</text>
+    <text x="74" y="424" class="card-sub">按「学段 × 学科 × 版本」32 个命名空间隔离合并</text>
+    <text x="74" y="443" class="card-sub">写入前置/后继依赖与 canonical_topic 跨版桥接</text>
+
+    <line x1="220" y1="466" x2="220" y2="490" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+    <!-- Step 4 -->
+    <rect x="58" y="494" width="324" height="84" rx="9" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="74" y="519" class="card-title">SQLite FTS5 只读索引（3 秒一键构建）</text>
+    <text x="74" y="540" class="card-sub">中文二元切词 + 数学符号分词（π△∠⊥∥≠≤≥）</text>
+    <text x="74" y="559" class="card-sub">纯 Markdown + 单文件 index.sqlite（共 59 MB）</text>
+  </g>
+
+  <!-- Arrow Col1 -> Col2 -->
+  <line x1="404" y1="372" x2="446" y2="372" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Column 2: MCP Server -->
+  <g class="font-sans">
+    <rect x="452" y="92" width="416" height="40" rx="10" fill="#0F766E"/>
+    <text x="660" y="117" text-anchor="middle" class="col-title">② textbook-wiki-mcp Server（Node 24+）</text>
+
+    <rect x="452" y="144" width="416" height="456" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5" filter="url(#shadow)"/>
+
+    <!-- Guardrail banner -->
+    <rect x="474" y="166" width="372" height="58" rx="9" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.3"/>
+    <text x="490" y="190" class="card-title" fill="#92400E">强坐标隔离门禁（防串版本 / 防静默混返回）</text>
+    <text x="490" y="210" class="card-sub" fill="#92400E">查 Wiki 必须指定 edition 或显式传 canonical_topic</text>
+
+    <!-- Tool Group 1 -->
+    <rect x="474" y="240" width="372" height="96" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="490" y="264" class="card-title">书目与单元定位工具（3 个）</text>
+    <text x="490" y="286" class="font-mono code-pill">list_textbooks · get_toc · get_unit_wiki</text>
+    <text x="490" y="308" class="card-sub">精确锁定 book_id、单元目录页码、考点与防超纲红线</text>
+    <text x="490" y="325" class="card-sub">开箱即用，直接基于仓库内置 wiki-data/</text>
+
+    <!-- Tool Group 2 -->
+    <rect x="474" y="350" width="372" height="96" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="490" y="374" class="card-title">知识点 Wiki 导航工具（3 个）</text>
+    <text x="490" y="396" class="font-mono code-pill">wiki_index · wiki_search · wiki_read_page</text>
+    <text x="490" y="418" class="card-sub">按版本检索概念页、沿前置/后继依赖多跳溯源</text>
+    <text x="490" y="435" class="card-sub">支持 canonical_topic 跨人教/北师大/浙教版对比</text>
+
+    <!-- Tool Group 3 -->
+    <rect x="474" y="460" width="372" height="78" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="490" y="484" class="card-title">原文与多模态配图扩展（3 个 · 可选）</text>
+    <text x="490" y="505" class="font-mono code-pill">search_textbook · get_page_excerpt · get_asset</text>
+    <text x="490" y="525" class="card-sub">本地合法 PDF 解析后启用，支持 HMAC 签名配图返回</text>
+
+    <!-- Transport bar -->
+    <rect x="474" y="550" width="178" height="34" rx="7" fill="#0F172A"/>
+    <text x="563" y="572" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">stdio 本地直连</text>
+    <rect x="668" y="550" width="178" height="34" rx="7" fill="#1E293B"/>
+    <text x="757" y="572" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Streamable HTTP</text>
+  </g>
+
+  <!-- Arrow Col2 -> Col3 -->
+  <line x1="868" y1="372" x2="910" y2="372" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Column 3: Consumers -->
+  <g class="font-sans">
+    <rect x="916" y="92" width="368" height="40" rx="10" fill="#1D4ED8"/>
+    <text x="1100" y="117" text-anchor="middle" class="col-title">③ 上游个人 AI 与教育应用（推理层）</text>
+
+    <rect x="916" y="144" width="368" height="456" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" filter="url(#shadow)"/>
+
+    <!-- Consumer 1 -->
+    <rect x="938" y="166" width="324" height="126" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+    <rect x="954" y="178" width="94" height="22" rx="11" fill="#DBEAFE"/>
+    <text x="1001" y="193" text-anchor="middle" class="badge-blue">核心个人场景</text>
+    <text x="1058" y="194" class="card-title">WorkBuddy / 个人桌面 AI</text>
+    <text x="954" y="218" class="card-sub">• 不超纲作业答疑与启发式讲题</text>
+    <text x="954" y="238" class="card-sub">• 结合本地错题档案生成考前 A4 诊断卷</text>
+    <text x="954" y="258" class="card-sub">• 沿前置依赖诊断薄弱点、跨版本转学衔接</text>
+    <text x="954" y="278" class="card-sub">• 临时 Vibe Coding 专属单元互动教具</text>
+
+    <!-- Consumer 2 -->
+    <rect x="938" y="310" width="324" height="122" rx="9" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3"/>
+    <text x="954" y="335" class="card-title">互动教育游戏（如《数学寻宝大冒险》）</text>
+    <text x="954" y="357" class="card-sub">• 真实接入 stdio MCP 驱动 10 单元闯关</text>
+    <text x="954" y="377" class="card-sub">• 专属动手教具：量角器/拨盘/条形图/鸡兔模拟</text>
+    <text x="954" y="397" class="card-sub">• 实时「MCP 溯源抽屉」展示页码与防超纲边界</text>
+    <text x="954" y="417" class="card-sub">• 零运行时 LLM 费用，适合孩子独立刷关</text>
+
+    <!-- Consumer 3 -->
+    <rect x="938" y="450" width="324" height="128" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="954" y="475" class="card-title">AI + 教育开发者 / 教研工作流</text>
+    <text x="954" y="497" class="card-sub">• 错题本、AI 家教、自动出题/批改 Agent 底座</text>
+    <text x="954" y="517" class="card-sub">• 2C2G 轻量服务器单容器 Docker 私有化部署</text>
+    <text x="954" y="537" class="card-sub">• 教研跨版本横向对比（人教/北师大/浙教/苏科）</text>
+    <text x="954" y="557" class="card-sub">• 可插拔 KnowledgeBackend，上游 Agent 零改动</text>
+  </g>
+
+  <!-- Footer -->
+  <g class="font-sans">
+    <rect x="36" y="616" width="1248" height="42" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="660" y="642" text-anchor="middle" class="footer-text">核心原则：MCP 只提供高准确度、强版本隔离的只读教材事实；教学策略、个性化记忆与多轮对话完全交给上游个人 AI Agent</text>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #64748B; }
+      .layer-tag { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .card-title { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 12px; font-weight: 400; fill: #475569; }
+      .code-text { font-size: 11.5px; font-weight: 600; fill: #1D4ED8; }
+      .pill-text { font-size: 11.5px; font-weight: 600; fill: #0F766E; }
+    </style>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrow-up" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="620" rx="12" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <g class="font-sans" text-anchor="middle">
+    <text x="640" y="42" class="title">基于 WorkBuddy 的轻量化「家庭学习辅导工作台」三层模型</text>
+    <text x="640" y="66" class="subtitle">无需独立服务器、无需重型 App：教材权威底座（LLM Wiki） + 孩子本地档案（FileSystem as Memory） + 个人桌面 Agent</text>
+  </g>
+
+  <!-- TOP LAYER: Family Scenarios -->
+  <g class="font-sans">
+    <rect x="40" y="92" width="1200" height="164" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="56" y="106" width="170" height="26" rx="13" fill="#1D4ED8"/>
+    <text x="141" y="123" text-anchor="middle" class="layer-tag">③ 家庭日常交互与产出层</text>
+    <text x="242" y="124" class="card-sub">家长与孩子通过 WorkBuddy 自然语言对话即可触发，按需产出讲解、试卷或互动教具</text>
+
+    <!-- 4 Scenario Cards -->
+    <rect x="56" y="146" width="276" height="94" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="72" y="170" class="card-title">1. 不超纲启发式讲题</text>
+    <text x="72" y="192" class="card-sub">先查单元防超纲红线，再分步引导</text>
+    <text x="72" y="211" class="card-sub">绝不用初中方程解小学鸡兔同笼</text>
+    <text x="72" y="229" class="font-mono code-text">→ get_unit_wiki</text>
+
+    <rect x="352" y="146" width="276" height="94" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="368" y="170" class="card-title">2. 考前精准出卷与变式</text>
+    <text x="368" y="192" class="card-sub">读取本地错题 + 单元高频易错点</text>
+    <text x="368" y="211" class="card-sub">一键生成 A4 可打印诊断卷与解析</text>
+    <text x="368" y="229" class="font-mono code-text">→ get_toc + 本地错题目录</text>
+
+    <rect x="648" y="146" width="276" height="94" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="664" y="170" class="card-title">3. 现场生成互动复习教具</text>
+    <text x="664" y="192" class="card-sub">针对薄弱单元 Vibe Coding 小网页</text>
+    <text x="664" y="211" class="card-sub">如虚拟量角器、大数拨盘、抬脚法动画</text>
+    <text x="664" y="229" class="font-mono code-text">→ wiki_read_page + HTML/Canvas</text>
+
+    <rect x="944" y="146" width="280" height="94" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="960" y="170" class="card-title">4. 前置补漏 &amp; 跨版本衔接</text>
+    <text x="960" y="192" class="card-sub">沿 prerequisites 回查前序断档概念</text>
+    <text x="960" y="211" class="card-sub">转学/多孩家庭一键比对版本差异</text>
+    <text x="960" y="229" class="font-mono code-text">→ wiki_search(canonical_topic)</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="330" y1="296" x2="330" y2="260" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrow-up)"/>
+  <line x1="950" y1="296" x2="950" y2="260" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- MIDDLE LAYER: WorkBuddy Agent Runtime -->
+  <g class="font-sans">
+    <rect x="40" y="298" width="1200" height="72" rx="12" fill="#0F172A" filter="url(#shadow)"/>
+    <text x="640" y="328" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">② WorkBuddy（个人桌面 AI Agent 编排中枢）</text>
+    <text x="640" y="352" text-anchor="middle" font-size="12.5" fill="#CBD5E1">统一调度：先通过 MCP 查课本边界 → 再读本地孩子档案与错题 → 生成讲解/试卷/互动页面 → 写回最新掌握度</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="330" y1="414" x2="330" y2="374" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrow-up)"/>
+  <line x1="950" y1="414" x2="950" y2="374" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- BOTTOM LAYER: Dual Foundation -->
+  <g class="font-sans">
+    <!-- Left: Static Authoritative Layer -->
+    <rect x="40" y="416" width="584" height="174" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect x="56" y="430" width="218" height="26" rx="13" fill="#0F766E"/>
+    <text x="165" y="447" text-anchor="middle" class="layer-tag">①-A 静态权威教材层（MCP）</text>
+    <text x="288" y="448" class="pill-text">只读 · 强版本隔离 · 零幻觉锚点</text>
+
+    <rect x="56" y="468" width="552" height="106" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="74" y="492" class="card-title">textbook-wiki-mcp（本地 stdio 直连）</text>
+    <text x="74" y="514" class="card-sub">• 198 册教材目录与页码（小学/初中/高中 · 32 个学段×学科×版本空间）</text>
+    <text x="74" y="535" class="card-sub">• 1,394 篇单元知识页：核心公式、典型例题、常见易错点、防超纲边界</text>
+    <text x="74" y="556" class="card-sub">• 11,194 篇知识点 Wiki：前置/后继依赖关系与跨版本 canonical_topic</text>
+
+    <!-- Right: Personal Memory Layer -->
+    <rect x="656" y="416" width="584" height="174" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect x="672" y="430" width="246" height="26" rx="13" fill="#2563EB"/>
+    <text x="795" y="447" text-anchor="middle" class="layer-tag">①-B 孩子个人学习记忆层（本地目录）</text>
+    <text x="932" y="448" class="code-text">FileSystem as Memory · 家长 100% 可读可改</text>
+
+    <rect x="672" y="468" width="552" height="106" rx="9" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="690" y="492" class="card-title">~/StudyBuddy/（纯 Markdown 目录树，隐私完全留在本机）</text>
+    <text x="690" y="514" class="font-mono card-sub">├── 孩子档案.md        # 年级、教材版本坐标、薄弱项与学习偏好</text>
+    <text x="690" y="535" class="font-mono card-sub">├── 错题记录/          # 按学科与单元归档的错题与变式掌握状态</text>
+    <text x="690" y="556" class="font-mono card-sub">└── 复习计划与试卷/    # 历次考前诊断卷、预习导学单、互动小游戏</text>
+  </g>
+</svg>
