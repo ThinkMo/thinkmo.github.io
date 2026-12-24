@@ -1,5 +1,5 @@
 +++
-title = "K-12 教材LLMWiki"
+title = "开源 K-12 教材 LLM Wiki"
 slug = "textbook-wiki-mcp"
 categories = ["llm", "projects"]
 date = 2026-12-24T16:00:00+08:00
