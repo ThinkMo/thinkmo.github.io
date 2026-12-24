@@ -1,5 +1,5 @@
 +++
-title = "textbook-wiki-mcp：把 198 册 K-12 教材编译成 LLM Wiki，用个人 AI（WorkBuddy）搭孩子的专属学习辅导台"
+title = "K-12 教材LLMWiki"
 slug = "textbook-wiki-mcp"
 categories = ["llm", "projects"]
 date = 2026-12-24T16:00:00+08:00
